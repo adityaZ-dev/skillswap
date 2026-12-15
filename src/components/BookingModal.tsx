@@ -13,6 +13,7 @@ import {
   getAvailableSlots,
 } from '../engine/skillswap';
 import { useSkillSwap } from '../state/SkillSwapContext';
+import { useSound } from '../state/SoundContext';
 import { SkillOffer } from '../types/domain';
 import { formatDateTime, formatRelativeTiming, formatTimeOnly } from '../utils/format';
 import { AnimatedModal } from './ui/animated-modal';
@@ -29,6 +30,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   onGoToSessions,
 }) => {
   const { state, currentMember, currentBalance, book } = useSkillSwap();
+  const { playSound } = useSound();
 
   const mentor = useMemo(
     () => (offer ? state.members.find((m) => m.id === offer.mentorId) : undefined),
@@ -79,6 +81,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     e.preventDefault();
     setError(null);
     if (!selectedSlotId) {
+      playSound('error');
       setError('Please select an available time slot.');
       return;
     }
@@ -351,6 +354,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           value={slot.id}
                           checked={isSelected}
                           onChange={() => {
+                            playSound('click');
                             setSelectedSlotId(slot.id);
                             setError(null);
                           }}

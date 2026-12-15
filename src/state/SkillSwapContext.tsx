@@ -9,6 +9,7 @@ import {
 } from '../engine/skillswap';
 import { AppState, Member, OperationResult, SessionDuration, SkillLevel } from '../types/domain';
 import { clearAndResetState, loadInitialState, saveState } from './storage';
+import { useSound } from './SoundContext';
 
 export interface ToastMessage {
   id: string;
@@ -45,6 +46,7 @@ const SkillSwapContext = createContext<SkillSwapContextValue | null>(null);
 export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(() => loadInitialState());
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const { playSound } = useSound();
 
   useEffect(() => {
     saveState(state);
@@ -78,9 +80,10 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
       const target = state.members.find((m) => m.id === memberId);
       if (!target) return;
       setState((prev) => ({ ...prev, selectedMemberId: memberId }));
+      playSound('click');
       showToast('success', `Switched active member to ${target.name}`);
     },
-    [state.members, showToast]
+    [state.members, showToast, playSound]
   );
 
   const book = useCallback(
@@ -93,13 +96,15 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
       });
       if (result.ok) {
         setState(result.state);
+        playSound('bookingSuccess');
         showToast('success', result.message);
       } else {
+        playSound('error');
         showToast('error', result.error);
       }
       return result;
     },
-    [state, currentMember.id, showToast]
+    [state, currentMember.id, showToast, playSound]
   );
 
   const cancel = useCallback(
@@ -111,13 +116,15 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
       });
       if (result.ok) {
         setState(result.state);
+        playSound('cancelSession');
         showToast('success', result.message);
       } else {
+        playSound('error');
         showToast('error', result.error);
       }
       return result;
     },
-    [state, currentMember.id, showToast]
+    [state, currentMember.id, showToast, playSound]
   );
 
   const complete = useCallback(
@@ -129,13 +136,15 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
       });
       if (result.ok) {
         setState(result.state);
+        playSound('creditReceived');
         showToast('success', result.message);
       } else {
+        playSound('error');
         showToast('error', result.error);
       }
       return result;
     },
-    [state, currentMember.id, showToast]
+    [state, currentMember.id, showToast, playSound]
   );
 
   const rate = useCallback(
@@ -149,13 +158,15 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
       });
       if (result.ok) {
         setState(result.state);
+        playSound('bookingSuccess');
         showToast('success', result.message);
       } else {
+        playSound('error');
         showToast('error', result.error);
       }
       return result;
     },
-    [state, currentMember.id, showToast]
+    [state, currentMember.id, showToast, playSound]
   );
 
   const publishOffer = useCallback(
@@ -175,20 +186,23 @@ export function SkillSwapProvider({ children }: { children: React.ReactNode }) {
       });
       if (result.ok) {
         setState(result.state);
+        playSound('bookingSuccess');
         showToast('success', result.message);
       } else {
+        playSound('error');
         showToast('error', result.error);
       }
       return result;
     },
-    [state, currentMember.id, showToast]
+    [state, currentMember.id, showToast, playSound]
   );
 
   const resetDemo = useCallback(() => {
     const fresh = clearAndResetState();
     setState(fresh);
+    playSound('click');
     showToast('success', 'Demo dataset restored with fresh time slots.');
-  }, [showToast]);
+  }, [showToast, playSound]);
 
   const value = useMemo<SkillSwapContextValue>(
     () => ({

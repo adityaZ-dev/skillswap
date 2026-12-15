@@ -1,6 +1,7 @@
 import React from 'react';
-import { Moon, RotateCcw, Sun, Users } from 'lucide-react';
+import { Moon, RotateCcw, Sun, Users, Volume2, VolumeX } from 'lucide-react';
 import { useSkillSwap } from '../state/SkillSwapContext';
+import { useSound } from '../state/SoundContext';
 import { useTheme } from '../state/ThemeContext';
 import { getInitials } from '../utils/format';
 import { BrandMark } from './BrandMark';
@@ -13,6 +14,14 @@ export const TopBar: React.FC<TopBarProps> = ({ onBrandClick }) => {
   const { state, currentMember, currentBalance, selectMember, resetDemo } =
     useSkillSwap();
   const { theme, toggleTheme } = useTheme();
+  const { soundEnabled, toggleSound, playSound } = useSound();
+
+  const handleThemeToggle = () => {
+    playSound(
+      theme === 'dark' ? 'themeSwitchToLight' : 'themeSwitchToDark'
+    );
+    toggleTheme();
+  };
 
   return (
     <header className="sticky top-0 z-30 pt-3 px-4 sm:px-6 lg:px-8">
@@ -26,7 +35,10 @@ export const TopBar: React.FC<TopBarProps> = ({ onBrandClick }) => {
         {/* Brand using Space Grotesk */}
         <button
           type="button"
-          onClick={onBrandClick}
+          onClick={() => {
+            playSound('click');
+            onBrandClick();
+          }}
           className="group flex items-center gap-2.5 text-left rounded-xl focus:outline-none cursor-pointer"
         >
           <span
@@ -54,7 +66,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onBrandClick }) => {
           </div>
         </button>
 
-        {/* Compact Member + Balance + Theme + Reset */}
+        {/* Compact Member + Balance + Sound + Theme + Reset */}
         <div className="flex flex-wrap items-center gap-2">
           <div
             className="flex items-center gap-2 rounded-xl border px-2.5 py-1"
@@ -109,9 +121,52 @@ export const TopBar: React.FC<TopBarProps> = ({ onBrandClick }) => {
             </span>
           </div>
 
+          {/* Animated Sound Volume On/Off Toggle */}
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={toggleSound}
+            aria-pressed={soundEnabled}
+            aria-label={
+              soundEnabled
+                ? 'Mute interaction sounds'
+                : 'Enable interaction sounds'
+            }
+            title={
+              soundEnabled
+                ? 'Interaction sounds on (click to mute)'
+                : 'Interaction sounds muted (click to enable)'
+            }
+            className="relative flex h-8 w-8 items-center justify-center rounded-xl border transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            style={{
+              backgroundColor: soundEnabled
+                ? 'var(--accent-soft)'
+                : 'var(--bg-muted)',
+              borderColor: soundEnabled
+                ? 'var(--border-strong)'
+                : 'var(--border)',
+              color: soundEnabled ? 'var(--accent)' : 'var(--text-secondary)',
+            }}
+          >
+            <Volume2
+              className={`h-4 w-4 transition-all duration-250 ${
+                soundEnabled
+                  ? 'scale-100 opacity-100 rotate-0'
+                  : 'scale-75 opacity-0 -rotate-12 absolute'
+              }`}
+            />
+            <VolumeX
+              className={`h-4 w-4 transition-all duration-250 ${
+                !soundEnabled
+                  ? 'scale-100 opacity-100 rotate-0'
+                  : 'scale-75 opacity-0 rotate-12 absolute'
+              }`}
+            />
+          </button>
+
+          {/* Animated Sun / Moon Theme Toggle */}
+          <button
+            type="button"
+            onClick={handleThemeToggle}
             aria-label={
               theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
             }

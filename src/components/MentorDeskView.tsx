@@ -17,6 +17,7 @@ import {
   getOfferStats,
 } from '../engine/skillswap';
 import { useSkillSwap } from '../state/SkillSwapContext';
+import { useSound } from '../state/SoundContext';
 import { SessionDuration, SkillLevel } from '../types/domain';
 import {
   formatDateTime,
@@ -29,6 +30,7 @@ import { GlowingEffect } from './ui/glowing-effect';
 
 export const MentorDeskView: React.FC = () => {
   const { state, currentMember, complete, publishOffer } = useSkillSwap();
+  const { playSound } = useSound();
 
   const memberById = useMemo(
     () => new Map(state.members.map((m) => [m.id, m])),
@@ -69,23 +71,28 @@ export const MentorDeskView: React.FC = () => {
   const handleAddSlot = () => {
     setFormError(null);
     if (!slotDraft) {
+      playSound('error');
       setFormError('Choose a date and time before adding a slot.');
       return;
     }
     const parsed = new Date(slotDraft);
     if (Number.isNaN(parsed.getTime())) {
+      playSound('error');
       setFormError('Invalid date/time format.');
       return;
     }
     if (parsed.getTime() <= Date.now()) {
+      playSound('error');
       setFormError('Time slots must be in the future.');
       return;
     }
     const iso = parsed.toISOString();
     if (slotStartTimes.includes(iso)) {
+      playSound('error');
       setFormError('That exact time slot is already added.');
       return;
     }
+    playSound('click');
     setSlotStartTimes((prev) =>
       [...prev, iso].sort(
         (a, b) => new Date(a).getTime() - new Date(b).getTime()

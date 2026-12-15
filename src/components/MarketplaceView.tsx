@@ -17,6 +17,7 @@ import {
   getOfferStats,
 } from '../engine/skillswap';
 import { useSkillSwap } from '../state/SkillSwapContext';
+import { useSound } from '../state/SoundContext';
 import { SkillOffer } from '../types/domain';
 import { getCategoryVisual, getLevelPillClass } from '../utils/categoryTheme';
 import { getInitials } from '../utils/format';
@@ -34,6 +35,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
   onGoToSessions,
 }) => {
   const { state, currentMember } = useSkillSwap();
+  const { playSound } = useSound();
 
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
@@ -226,6 +228,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
             <button
               type="button"
               onClick={() => {
+                playSound('click');
                 setSearch('');
                 setCategory('All');
                 setLevel('All');
@@ -502,7 +505,10 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                       ) : (
                         <button
                           type="button"
-                          onClick={() => setBookingOffer(offer)}
+                          onClick={() => {
+                            playSound('click');
+                            setBookingOffer(offer);
+                          }}
                           className="group/btn flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer"
                           style={{
                             backgroundColor: 'var(--accent)',

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowDownRight } from 'lucide-react';
+import { useSound } from '../state/SoundContext';
 import { OrbitalExchangeGraphic } from './OrbitalExchangeGraphic';
 import { Spotlight } from './ui/spotlight';
 import { TextGenerateEffect } from './ui/text-generate-effect';
@@ -15,6 +16,7 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
   filteredCount,
   onExploreClick,
 }) => {
+  const { playSound } = useSound();
   return (
     <section className="relative overflow-hidden py-4 sm:py-6 lg:min-h-[300px] flex items-center">
       {/* Midnight Blue & Selective Emerald Spotlight */}
@@ -87,7 +89,10 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
-              onClick={onExploreClick}
+              onClick={() => {
+                playSound('click');
+                onExploreClick();
+              }}
               className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent)',

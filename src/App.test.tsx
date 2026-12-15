@@ -33,6 +33,7 @@ describe('App UI render smoke check', () => {
     expect(plainText).toContain('Showing 14 of 14 offers');
     expect(plainText).toContain('Your Offer (Self-Booking Disabled)');
     expect(html).toContain('Switch to light theme');
+    expect(html).toContain('Enable interaction sounds');
     expect(html).toContain('Primary dock navigation');
   });
 });

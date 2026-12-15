@@ -19,6 +19,7 @@ import { BackgroundBeams } from './components/ui/background-beams';
 import { DockItem, FloatingDock } from './components/ui/floating-dock';
 import { WalletView } from './components/WalletView';
 import { SkillSwapProvider, useSkillSwap } from './state/SkillSwapContext';
+import { SoundProvider, useSound } from './state/SoundContext';
 import { ThemeProvider } from './state/ThemeContext';
 
 export type NavTab = 'marketplace' | 'wallet' | 'sessions' | 'mentor';
@@ -27,6 +28,12 @@ function AppShell() {
   const [activeTab, setActiveTab] = useState<NavTab>('marketplace');
   const { state, currentMember, currentBalance, toast, dismissToast } =
     useSkillSwap();
+  const { playSound } = useSound();
+
+  const handleDockSelect = (tab: NavTab) => {
+    playSound('dockTick');
+    setActiveTab(tab);
+  };
 
   const activeBookingsCount = state.bookings.filter(
     (b) => b.learnerId === currentMember.id && b.status === 'Booked'
@@ -42,7 +49,7 @@ function AppShell() {
       title: 'Marketplace',
       icon: <BookOpen className="h-5 w-5" />,
       active: activeTab === 'marketplace',
-      onClick: () => setActiveTab('marketplace'),
+      onClick: () => handleDockSelect('marketplace'),
     },
     {
       id: 'wallet',
@@ -50,7 +57,7 @@ function AppShell() {
       icon: <Coins className="h-5 w-5" />,
       badge: `${currentBalance}`,
       active: activeTab === 'wallet',
-      onClick: () => setActiveTab('wallet'),
+      onClick: () => handleDockSelect('wallet'),
     },
     {
       id: 'sessions',
@@ -58,7 +65,7 @@ function AppShell() {
       icon: <CalendarCheck className="h-5 w-5" />,
       badge: activeBookingsCount > 0 ? activeBookingsCount : undefined,
       active: activeTab === 'sessions',
-      onClick: () => setActiveTab('sessions'),
+      onClick: () => handleDockSelect('sessions'),
     },
     {
       id: 'mentor',
@@ -66,7 +73,7 @@ function AppShell() {
       icon: <Briefcase className="h-5 w-5" />,
       badge: pendingTeachingCount > 0 ? pendingTeachingCount : undefined,
       active: activeTab === 'mentor',
-      onClick: () => setActiveTab('mentor'),
+      onClick: () => handleDockSelect('mentor'),
     },
   ];
 
@@ -176,9 +183,11 @@ function AppShell() {
 export default function App() {
   return (
     <ThemeProvider>
-      <SkillSwapProvider>
-        <AppShell />
-      </SkillSwapProvider>
+      <SoundProvider>
+        <SkillSwapProvider>
+          <AppShell />
+        </SkillSwapProvider>
+      </SoundProvider>
     </ThemeProvider>
   );
 }

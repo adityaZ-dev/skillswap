@@ -13,12 +13,14 @@ import {
 import { motion } from 'motion/react';
 import { calculateRefund } from '../engine/skillswap';
 import { useSkillSwap } from '../state/SkillSwapContext';
+import { useSound } from '../state/SoundContext';
 import { BookingStatus } from '../types/domain';
 import { formatDateTime, formatRelativeTiming, formatTimeOnly } from '../utils/format';
 import { AnimatedTabs } from './ui/tabs';
 
 export const MySessionsView: React.FC = () => {
   const { state, currentMember, cancel, rate } = useSkillSwap();
+  const { playSound } = useSound();
   const [statusFilter, setStatusFilter] = useState<'All' | BookingStatus>('All');
   const [ratingScores, setRatingScores] = useState<Record<string, number>>({});
   const [ratingComments, setRatingComments] = useState<Record<string, string>>({});
@@ -127,7 +129,10 @@ export const MySessionsView: React.FC = () => {
         <AnimatedTabs
           tabs={tabItems}
           activeId={statusFilter}
-          onChange={setStatusFilter}
+          onChange={(id) => {
+            playSound('click');
+            setStatusFilter(id);
+          }}
           layoutId="my-sessions-filter-tabs"
         />
       </div>
@@ -396,12 +401,13 @@ export const MySessionsView: React.FC = () => {
                                 type="button"
                                 whileHover={{ scale: 1.18 }}
                                 whileTap={{ scale: 0.9 }}
-                                onClick={() =>
+                                onClick={() => {
+                                  playSound('click');
                                   setRatingScores((prev) => ({
                                     ...prev,
                                     [booking.id]: star,
-                                  }))
-                                }
+                                  }));
+                                }}
                                 aria-label={`${star} star${star === 1 ? '' : 's'}`}
                                 className="rounded-lg p-1 cursor-pointer"
                               >
