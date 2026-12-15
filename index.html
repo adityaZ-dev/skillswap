@@ -1,27 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform</title>
+    <title>SkillSwap Aurora — Peer Skill Exchange &amp; Time-Credit Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('skillswap_theme_v1');
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          var saved = localStorage.getItem('skillswap_theme_v2');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           if (theme === 'dark') {
             document.documentElement.classList.add('dark');
             document.documentElement.setAttribute('data-theme', 'dark');
           } else {
+            document.documentElement.classList.remove('dark');
             document.documentElement.setAttribute('data-theme', 'light');
           }
         } catch (e) {}

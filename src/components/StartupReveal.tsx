@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { BrandMark } from './BrandMark';
 
-const INTRO_SESSION_KEY = 'skillswap_intro_seen_v1';
+const INTRO_SESSION_KEY = 'skillswap_intro_seen_v2';
 
 function shouldPlayIntro(): boolean {
   try {
@@ -29,8 +30,8 @@ export const StartupReveal: React.FC = () => {
     } catch {
       // Ignore storage errors
     }
-    const fadeTimer = window.setTimeout(() => setExiting(true), 520);
-    const unmountTimer = window.setTimeout(() => setVisible(false), 780);
+    const fadeTimer = window.setTimeout(() => setExiting(true), 500);
+    const unmountTimer = window.setTimeout(() => setVisible(false), 760);
     return () => {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(unmountTimer);
@@ -47,38 +48,47 @@ export const StartupReveal: React.FC = () => {
       }`}
       style={{ backgroundColor: 'var(--bg-canvas)' }}
     >
-      <div className="relative flex flex-col items-center gap-3.5">
-        <div
-          className="absolute -inset-12 rounded-full blur-2xl opacity-75"
-          style={{
-            background:
-              'radial-gradient(circle, var(--aurora-1) 0%, transparent 70%)',
-          }}
+      <div className="relative flex flex-col items-center gap-4">
+        {/* Subtle orbital halo */}
+        <motion.div
+          initial={{ scale: 0.75, opacity: 0 }}
+          animate={{ scale: 1.15, opacity: 0.8 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute -inset-10 rounded-full border border-dashed"
+          style={{ borderColor: 'var(--border-strong)' }}
         />
-        <div
-          className="animate-intro-logo relative flex h-14 w-14 items-center justify-center rounded-2xl border shadow-lg"
+        <motion.div
+          initial={{ scale: 0.85, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex h-14 w-14 items-center justify-center rounded-2xl shadow-2xl"
           style={{
             backgroundColor: 'var(--accent)',
             color: 'var(--accent-contrast)',
-            borderColor: 'var(--border)',
+            boxShadow: '0 0 40px rgba(0, 229, 160, 0.4)',
           }}
         >
           <BrandMark size={30} />
-        </div>
-        <div className="animate-intro-wordmark relative text-center">
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.1 }}
+          className="text-center"
+        >
           <p
-            className="text-xl font-extrabold tracking-tight"
+            className="text-xl font-bold tracking-tight"
             style={{ color: 'var(--text-primary)' }}
           >
             SkillSwap
           </p>
           <p
-            className="mt-0.5 text-xs font-medium"
-            style={{ color: 'var(--text-secondary)' }}
+            className="font-mono text-[11px] uppercase tracking-[0.2em]"
+            style={{ color: 'var(--accent)' }}
           >
-            Knowledge is your currency.
+            Aurora
           </p>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

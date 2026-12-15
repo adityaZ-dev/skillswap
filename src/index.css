@@ -2,55 +2,48 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root,
-[data-theme="light"] {
-  --bg-canvas: #f5f8f6;
-  --bg-surface: #ffffff;
-  --bg-elevated: #fafdfb;
-  --bg-muted: #edf3ef;
-  --bg-header: rgba(255, 255, 255, 0.84);
-  --text-primary: #142820;
-  --text-secondary: #52665e;
-  --text-muted: #6f847b;
-  --accent: #075e54;
-  --accent-hover: #054941;
-  --accent-contrast: #ffffff;
-  --accent-soft: rgba(7, 94, 84, 0.09);
-  --accent-ring: rgba(7, 94, 84, 0.24);
-  --border: #dce6e0;
-  --border-strong: #c2d3c9;
-  --spotlight: rgba(7, 94, 84, 0.07);
-  --shadow-card: 0 1px 2px rgba(20, 40, 32, 0.04), 0 6px 18px rgba(20, 40, 32, 0.04);
-  --shadow-hover: 0 10px 28px rgba(7, 94, 84, 0.1), 0 2px 8px rgba(20, 40, 32, 0.05);
-  --aurora-1: rgba(98, 221, 176, 0.22);
-  --aurora-2: rgba(7, 94, 84, 0.11);
-  --aurora-3: rgba(167, 243, 208, 0.24);
-  color-scheme: light;
+[data-theme="dark"] {
+  --bg-canvas: #080c10;
+  --bg-surface: rgba(20, 29, 36, 0.78);
+  --bg-surface-solid: #141d24;
+  --bg-elevated: #19242d;
+  --bg-muted: rgba(255, 255, 255, 0.05);
+  --bg-dock: rgba(14, 20, 26, 0.76);
+  --text-primary: #f1f5f3;
+  --text-secondary: #a6b5be;
+  --text-muted: #70828d;
+  --accent: #00e5a0;
+  --accent-lime: #b8f36b;
+  --accent-contrast: #041b14;
+  --accent-soft: rgba(0, 229, 160, 0.13);
+  --lime-soft: rgba(184, 243, 107, 0.14);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(0, 229, 160, 0.34);
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
 }
 
-.dark,
-[data-theme="dark"] {
-  --bg-canvas: #080f0e;
-  --bg-surface: #111e1b;
-  --bg-elevated: #192b25;
-  --bg-muted: #142420;
-  --bg-header: rgba(17, 30, 27, 0.82);
-  --text-primary: #f0f7f3;
-  --text-secondary: #a6bfb5;
-  --text-muted: #7f9b90;
-  --accent: #62ddb0;
-  --accent-hover: #7de5bf;
-  --accent-contrast: #062119;
-  --accent-soft: rgba(98, 221, 176, 0.13);
-  --accent-ring: rgba(98, 221, 176, 0.28);
-  --border: #294139;
-  --border-strong: #37574c;
-  --spotlight: rgba(98, 221, 176, 0.09);
-  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 24px rgba(0, 0, 0, 0.22);
-  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(98, 221, 176, 0.24);
-  --aurora-1: rgba(98, 221, 176, 0.14);
-  --aurora-2: rgba(13, 148, 136, 0.14);
-  --aurora-3: rgba(7, 94, 84, 0.22);
-  color-scheme: dark;
+[data-theme="light"] {
+  --bg-canvas: #f4f8f6;
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-solid: #ffffff;
+  --bg-elevated: #edf4f0;
+  --bg-muted: rgba(10, 35, 28, 0.05);
+  --bg-dock: rgba(255, 255, 255, 0.82);
+  --text-primary: #0d1d19;
+  --text-secondary: #485e58;
+  --text-muted: #6e837c;
+  --accent: #007d5c;
+  --accent-lime: #5fa800;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(0, 125, 92, 0.11);
+  --lime-soft: rgba(95, 168, 0, 0.12);
+  --border: rgba(13, 29, 25, 0.1);
+  --border-strong: rgba(0, 125, 92, 0.34);
+  --shadow-card: 0 8px 28px rgba(13, 29, 25, 0.06);
+  --shadow-hover: 0 18px 44px rgba(0, 125, 92, 0.13);
+  color-scheme: light;
 }
 
 @layer base {
@@ -58,8 +51,8 @@
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    transition: background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-color 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
@@ -71,12 +64,13 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Space Grotesk', 'Manrope', sans-serif;
+    letter-spacing: -0.025em;
   }
 
-  code, pre, .font-mono {
+  .tabular-nums, code, pre, .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
@@ -90,10 +84,10 @@
   }
 }
 
-/* Custom sleek scrollbar */
+/* Sleek scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -102,139 +96,73 @@
   background: var(--border-strong);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+
+/* Aceternity Aurora Animation */
+@keyframes aurora {
+  from {
+    background-position: 50% 50%, 50% 50%;
+  }
+  to {
+    background-position: 350% 50%, 350% 50%;
+  }
 }
 
-/* Theme transitions across interactive surfaces */
-.theme-surface {
-  background-color: var(--bg-surface);
-  border-color: var(--border);
-  color: var(--text-primary);
-  transition:
-    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+.animate-aurora {
+  animation: aurora 28s linear infinite;
 }
 
-/* Cursor-reactive spotlight card */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  transition:
-    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Aceternity Spotlight */
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
 }
 
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    var(--spotlight),
-    transparent 65%
-  );
-  transition: opacity 240ms ease;
+.animate-spotlight {
+  animation: spotlight 1.8s ease 0.25s 1 forwards;
 }
 
-.spotlight-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-hover);
+/* Orbital Hero Autonomous Animations */
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.spotlight-card:hover::before {
-  opacity: 1;
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
 }
 
-/* Motion keyframes */
-@keyframes auroraDriftOne {
+@keyframes floatGentle {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(4%, 3%, 0) scale(1.08);
+    transform: translate3d(0, -7px, 0);
   }
 }
 
-@keyframes auroraDriftTwo {
+@keyframes pulseNode {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.65;
+    transform: scale(0.95);
   }
   50% {
-    transform: translate3d(-5%, -3%, 0) scale(0.96);
-  }
-}
-
-@keyframes auroraDriftThree {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(3%, -4%, 0) scale(1.06);
-  }
-}
-
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-  to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes cardStagger {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: scale(0.97) translate3d(0, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-}
-
-@keyframes backdropFade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes toastSlideIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: scale(1.15);
   }
 }
 
@@ -247,101 +175,38 @@
   }
 }
 
-@keyframes walletShimmer {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+.animate-orbit-slow {
+  animation: orbitSpinSlow 14s linear infinite;
 }
 
-@keyframes introLogoReveal {
-  0% {
-    opacity: 0;
-    transform: scale(0.88) translateY(6px);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 11s linear infinite;
 }
 
-@keyframes introWordmark {
-  0% {
-    opacity: 0;
-    letter-spacing: 0.08em;
-    transform: translateY(4px);
-  }
-  100% {
-    opacity: 1;
-    letter-spacing: -0.02em;
-    transform: translateY(0);
-  }
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
 }
 
-.animate-aurora-1 {
-  animation: auroraDriftOne 28s ease-in-out infinite;
+.animate-pulse-node {
+  animation: pulseNode 3.2s ease-in-out infinite;
 }
-.animate-aurora-2 {
-  animation: auroraDriftTwo 34s ease-in-out infinite;
-}
-.animate-aurora-3 {
-  animation: auroraDriftThree 38s ease-in-out infinite;
-}
-.animate-page-enter {
-  animation: pageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.animate-card-enter {
-  animation: cardStagger 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.animate-modal-in {
-  animation: modalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.animate-backdrop-fade {
-  animation: backdropFade 180ms ease-out both;
-}
-.animate-toast-in {
-  animation: toastSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+
 .animate-check-draw {
   stroke-dasharray: 32;
   stroke-dashoffset: 32;
   animation: checkDraw 360ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
-}
-.animate-wallet-gradient {
-  background-size: 200% 200%;
-  animation: walletShimmer 24s ease-in-out infinite;
-}
-.animate-intro-logo {
-  animation: introLogoReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.animate-intro-wordmark {
-  animation: introWordmark 420ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-aurora-1,
-  .animate-aurora-2,
-  .animate-aurora-3,
-  .animate-page-enter,
-  .animate-card-enter,
-  .animate-modal-in,
-  .animate-backdrop-fade,
-  .animate-toast-in,
-  .animate-wallet-gradient,
-  .animate-intro-logo,
-  .animate-intro-wordmark {
+  .animate-aurora,
+  .animate-spotlight,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-gentle,
+  .animate-pulse-node {
     animation: none !important;
-  }
-  .spotlight-card:hover {
-    transform: none;
   }
 }

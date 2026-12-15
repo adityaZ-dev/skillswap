@@ -6,6 +6,7 @@ import {
   Clock,
   Coins,
   Plus,
+  Sparkles,
   Star,
   Trash2,
   User,
@@ -23,6 +24,8 @@ import {
   formatTimeOnly,
   toLocalDateTimeInputValue,
 } from '../utils/format';
+import { BentoGrid, BentoGridItem } from './ui/bento-grid';
+import { GlowingEffect } from './ui/glowing-effect';
 
 export const MentorDeskView: React.FC = () => {
   const { state, currentMember, complete, publishOffer } = useSkillSwap();
@@ -132,12 +135,15 @@ export const MentorDeskView: React.FC = () => {
 
   return (
     <section className="space-y-6">
-      <div
-        className="border-b pb-5"
-        style={{ borderColor: 'var(--border)' }}
-      >
+      <div>
+        <p
+          className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
+          style={{ color: 'var(--accent)' }}
+        >
+          Creative Teaching Workspace
+        </p>
         <h1
-          className="text-2xl font-extrabold tracking-tight"
+          className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight"
           style={{ color: 'var(--text-primary)' }}
         >
           Mentor Desk
@@ -151,27 +157,35 @@ export const MentorDeskView: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Create Offer Form */}
-        <div className="lg:col-span-5">
-          <form
-            onSubmit={handleCreateOffer}
-            className="rounded-2xl border p-5 sm:p-6 space-y-4 theme-surface"
-            style={{ boxShadow: 'var(--shadow-card)' }}
-          >
-            <div>
-              <h2
-                className="text-base font-bold"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                Create New Skill Offer
-              </h2>
-              <p
-                className="text-xs mt-0.5"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                New offers appear immediately in the shared Marketplace.
-              </p>
+      {/* Asymmetric Bento Grid Layout */}
+      <BentoGrid>
+        {/* 1. Skill Offer Creation */}
+        <BentoGridItem className="md:col-span-5">
+          <form onSubmit={handleCreateOffer} className="space-y-4">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2
+                  className="text-base font-bold flex items-center gap-2"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  <span
+                    className="flex h-7 w-7 items-center justify-center rounded-lg"
+                    style={{
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                    }}
+                  >
+                    <Sparkles className="h-4 w-4" />
+                  </span>
+                  Create New Skill Offer
+                </h2>
+                <p
+                  className="text-xs mt-1"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  New offers publish directly to the Marketplace.
+                </p>
+              </div>
             </div>
 
             <div>
@@ -281,7 +295,7 @@ export const MentorDeskView: React.FC = () => {
                   value={creditCost}
                   onChange={(e) => setCreditCost(Number(e.target.value))}
                   style={inputStyle}
-                  className="w-full rounded-xl border px-3 py-2 font-mono text-sm transition-colors duration-200 focus:outline-none"
+                  className="w-full rounded-xl border px-3 py-2 font-mono text-sm tabular-nums transition-colors duration-200 focus:outline-none"
                 />
               </div>
             </div>
@@ -305,7 +319,6 @@ export const MentorDeskView: React.FC = () => {
               />
             </div>
 
-            {/* Time Slots Builder */}
             <div
               className="border-t pt-4"
               style={{ borderColor: 'var(--border)' }}
@@ -346,10 +359,9 @@ export const MentorDeskView: React.FC = () => {
                   {slotStartTimes.map((iso) => (
                     <li
                       key={iso}
-                      className="animate-card-enter flex items-center justify-between rounded-xl border px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-xl px-3 py-2 text-xs"
                       style={{
                         backgroundColor: 'var(--bg-elevated)',
-                        borderColor: 'var(--border)',
                         color: 'var(--text-primary)',
                       }}
                     >
@@ -381,7 +393,7 @@ export const MentorDeskView: React.FC = () => {
             {formError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300"
+                className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-600 dark:text-rose-300"
               >
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{formError}</span>
@@ -390,7 +402,7 @@ export const MentorDeskView: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 hover:brightness-110 active:scale-[0.99] cursor-pointer"
+              className="w-full rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-150 hover:brightness-110 active:scale-[0.99] cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-contrast)',
@@ -399,14 +411,17 @@ export const MentorDeskView: React.FC = () => {
               Publish Skill Offer
             </button>
           </form>
-        </div>
+        </BentoGridItem>
 
-        {/* Teaching Bookings & Published Offers */}
-        <div className="lg:col-span-7 space-y-6">
-          <div
-            className="rounded-2xl border p-5 sm:p-6 theme-surface"
-            style={{ boxShadow: 'var(--shadow-card)' }}
-          >
+        {/* 2. Incoming Teaching Bookings */}
+        <BentoGridItem className="md:col-span-7">
+          <GlowingEffect
+            spread={36}
+            proximity={64}
+            inactiveZone={0.3}
+            borderWidth={1.5}
+          />
+          <div className="relative z-10">
             <div
               className="flex items-center justify-between border-b pb-3.5 mb-4"
               style={{ borderColor: 'var(--border)' }}
@@ -423,14 +438,14 @@ export const MentorDeskView: React.FC = () => {
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   Sorted chronologically by start time. Complete after session start
-                  to receive credits.
+                  to earn credits.
                 </p>
               </div>
             </div>
 
             {teachingBookings.length === 0 ? (
               <p
-                className="py-8 text-center text-sm"
+                className="py-12 text-center text-sm"
                 style={{ color: 'var(--text-secondary)' }}
               >
                 No learners have booked your offers yet.
@@ -447,17 +462,14 @@ export const MentorDeskView: React.FC = () => {
                   return (
                     <div
                       key={booking.id}
-                      className="rounded-2xl border p-4 space-y-2.5 transition-colors"
-                      style={{
-                        backgroundColor: 'var(--bg-elevated)',
-                        borderColor: 'var(--border)',
-                      }}
+                      className="rounded-2xl p-4 space-y-2.5 transition-colors"
+                      style={{ backgroundColor: 'var(--bg-elevated)' }}
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span
-                              className="rounded-md px-1.5 py-0.5 font-mono text-xs font-semibold"
+                              className="rounded-md px-2 py-0.5 font-mono text-xs font-semibold tabular-nums"
                               style={{
                                 backgroundColor: 'var(--bg-muted)',
                                 color: 'var(--text-primary)',
@@ -468,20 +480,22 @@ export const MentorDeskView: React.FC = () => {
                             <span
                               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                                 booking.status === 'Booked'
-                                  ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300'
+                                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-[#00E5A0]'
                                   : booking.status === 'Completed'
-                                  ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                                  : 'bg-slate-500/12 text-slate-600 dark:text-slate-300'
+                                  ? 'bg-lime-500/15 text-lime-700 dark:text-[#B8F36B]'
+                                  : 'bg-slate-500/15 text-slate-600 dark:text-slate-300'
                               }`}
                             >
                               {booking.status}
                             </span>
-                            <span
-                              className="text-xs"
-                              style={{ color: 'var(--text-muted)' }}
-                            >
-                              {formatRelativeTiming(booking.startTime, now)}
-                            </span>
+                            {booking.status === 'Booked' && (
+                              <span
+                                className="font-mono text-xs"
+                                style={{ color: 'var(--accent)' }}
+                              >
+                                {formatRelativeTiming(booking.startTime, now)}
+                              </span>
+                            )}
                           </div>
                           <p
                             className="text-sm font-bold"
@@ -503,7 +517,7 @@ export const MentorDeskView: React.FC = () => {
                               {formatTimeOnly(booking.endTime)}
                             </span>
                             <span
-                              className="inline-flex items-center gap-1 font-mono font-semibold"
+                              className="inline-flex items-center gap-1 font-mono font-bold tabular-nums"
                               style={{ color: 'var(--text-primary)' }}
                             >
                               <Coins
@@ -520,7 +534,7 @@ export const MentorDeskView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleCompleteBooking(booking.id)}
-                              className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-150 hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                              className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all duration-150 hover:brightness-110 active:scale-[0.98] cursor-pointer"
                               style={
                                 hasStarted
                                   ? {
@@ -528,7 +542,7 @@ export const MentorDeskView: React.FC = () => {
                                       color: 'var(--accent-contrast)',
                                     }
                                   : {
-                                      backgroundColor: 'var(--bg-surface)',
+                                      backgroundColor: 'var(--bg-surface-solid)',
                                       border: '1px solid var(--border-strong)',
                                       color: 'var(--text-secondary)',
                                     }
@@ -541,9 +555,12 @@ export const MentorDeskView: React.FC = () => {
                             </button>
                           )}
                           {booking.status === 'Completed' && (
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                              <CheckCircle2 className="h-4 w-4" />
-                              +{booking.creditCost} cr credited
+                            <span
+                              className="inline-flex items-center gap-1 font-mono text-xs font-bold"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              <CheckCircle2 className="h-4 w-4" />+
+                              {booking.creditCost} cr credited
                             </span>
                           )}
                           {booking.status === 'Cancelled' && (
@@ -560,7 +577,7 @@ export const MentorDeskView: React.FC = () => {
                       {err && (
                         <div
                           role="alert"
-                          className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300"
+                          className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-600 dark:text-rose-300"
                         >
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                           <span>{err}</span>
@@ -572,85 +589,82 @@ export const MentorDeskView: React.FC = () => {
               </div>
             )}
           </div>
+        </BentoGridItem>
 
-          <div
-            className="rounded-2xl border p-5 sm:p-6 theme-surface"
-            style={{ boxShadow: 'var(--shadow-card)' }}
+        {/* 3. Published Offers Bento Tile */}
+        <BentoGridItem className="md:col-span-12">
+          <h2
+            className="text-base font-bold mb-4"
+            style={{ color: 'var(--text-primary)' }}
           >
-            <h2
-              className="text-base font-bold mb-3"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Your Published Offers ({myOffers.length})
-            </h2>
-            {myOffers.length === 0 ? (
-              <p
-                className="text-sm"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                You have not published any skill offers yet.
-              </p>
-            ) : (
-              <div
-                className="divide-y"
-                style={{ borderColor: 'var(--border)' }}
-              >
-                {myOffers.map((offer) => {
-                  const stats = getOfferStats(state, offer.id, new Date());
-                  return (
-                    <div
-                      key={offer.id}
-                      style={{ borderColor: 'var(--border)' }}
-                      className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0 text-sm"
-                    >
-                      <div>
-                        <p
-                          className="font-semibold"
+            Your Published Offers ({myOffers.length})
+          </h2>
+          {myOffers.length === 0 ? (
+            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+              You have not published any skill offers yet.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {myOffers.map((offer) => {
+                const stats = getOfferStats(state, offer.id, new Date());
+                return (
+                  <div
+                    key={offer.id}
+                    className="flex flex-col justify-between gap-3 rounded-2xl p-4"
+                    style={{ backgroundColor: 'var(--bg-elevated)' }}
+                  >
+                    <div>
+                      <p
+                        className="font-bold text-sm"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {offer.title}
+                      </p>
+                      <p
+                        className="mt-1 text-xs"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        {offer.category} • {offer.level} •{' '}
+                        <span className="inline-flex items-center gap-0.5">
+                          <Clock className="h-3 w-3" /> {offer.duration}m
+                        </span>{' '}
+                        •{' '}
+                        <span className="font-mono font-semibold">
+                          {offer.creditCost} cr
+                        </span>
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                      {stats.averageRating !== null ? (
+                        <span
+                          className="inline-flex items-center gap-1 font-semibold tabular-nums"
                           style={{ color: 'var(--text-primary)' }}
                         >
-                          {offer.title}
-                        </p>
-                        <p
-                          className="text-xs"
-                          style={{ color: 'var(--text-secondary)' }}
-                        >
-                          {offer.category} • {offer.level} •{' '}
-                          <span className="inline-flex items-center gap-0.5">
-                            <Clock className="h-3 w-3" /> {offer.duration}m
-                          </span>{' '}
-                          • <span className="font-mono">{offer.creditCost} cr</span>
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3 text-xs">
-                        {stats.averageRating !== null && (
-                          <span
-                            className="inline-flex items-center gap-1 font-semibold"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                            {stats.averageRating.toFixed(1)}
-                          </span>
-                        )}
-                        <span
-                          className={`rounded-md px-2.5 py-0.5 font-semibold ${
-                            stats.isFullyBooked
-                              ? 'bg-rose-500/12 text-rose-700 dark:text-rose-300'
-                              : 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                          }`}
-                        >
-                          {stats.isFullyBooked
-                            ? 'Fully Booked'
-                            : `${stats.openSlotCount} open`}
+                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                          {stats.averageRating.toFixed(1)}
                         </span>
-                      </div>
+                      ) : (
+                        <span style={{ color: 'var(--text-muted)' }}>New</span>
+                      )}
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-semibold ${
+                          stats.isFullyBooked
+                            ? 'bg-rose-500/15 text-rose-500 dark:text-rose-300'
+                            : 'bg-emerald-500/15 text-emerald-600 dark:text-[#00E5A0]'
+                        }`}
+                      >
+                        {stats.isFullyBooked
+                          ? 'Fully Booked'
+                          : `${stats.openSlotCount} open`}
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </BentoGridItem>
+      </BentoGrid>
     </section>
   );
 };

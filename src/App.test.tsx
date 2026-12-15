@@ -18,18 +18,21 @@ describe('App UI render smoke check', () => {
     });
   });
 
-  it('renders landing Marketplace view with editorial identity, Roll No., member switcher, and Fully Booked offer', () => {
+  it('renders Aurora V4 Marketplace view with orbital hero, Floating Dock, Roll No., and Fully Booked offer', () => {
     const html = renderToStaticMarkup(<App />);
-    expect(html).toContain('SkillSwap');
-    expect(html).toContain('Learn. Share. Grow together.');
-    expect(html).toContain('Knowledge is your currency.');
-    expect(html).toContain('Teach one hour. Learn one hour. Keep every credit honest.');
-    expect(html).toContain('Roll No. 2601030059');
-    expect(html).toContain('Aarav Mehta');
-    expect(html).toContain('10 cr');
-    expect(html).toContain('Fully Booked');
-    expect(html).toContain('Showing 14 of 14 offers');
-    expect(html).toContain('Your Offer (Self-Booking Disabled)');
-    expect(html).toContain('Switch to dark theme');
+    const plainText = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+    expect(plainText).toContain('SkillSwap');
+    expect(plainText).toContain('Knowledge has no price.');
+    expect(plainText).toContain('Exchange skills. Unlock possibilities.');
+    expect(plainText).toContain('Explore Skills');
+    expect(plainText).toContain('Roll No. 2601030059');
+    expect(plainText).toContain('Aarav Mehta');
+    expect(plainText).toContain('10 cr');
+    expect(plainText).toContain('Fully Booked');
+    expect(plainText).toContain('Showing 14 of 14 offers');
+    expect(plainText).toContain('Your Offer (Self-Booking Disabled)');
+    expect(html).toContain('Switch to light theme');
+    expect(html).toContain('Primary dock navigation');
   });
 });

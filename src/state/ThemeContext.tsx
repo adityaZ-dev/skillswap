@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 
 export type ThemeMode = 'light' | 'dark';
 
-const THEME_STORAGE_KEY = 'skillswap_theme_v1';
+const THEME_STORAGE_KEY = 'skillswap_theme_v2';
 
 function detectInitialTheme(): ThemeMode {
   try {
@@ -11,17 +11,11 @@ function detectInitialTheme(): ThemeMode {
       if (saved === 'light' || saved === 'dark') {
         return saved;
       }
-      if (
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-      ) {
-        return 'dark';
-      }
     }
   } catch {
-    // Fallback to light theme in restricted environments
+    // Fallback to dark theme
   }
-  return 'light';
+  return 'dark';
 }
 
 interface ThemeContextValue {
