@@ -16,22 +16,21 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
   onExploreClick,
 }) => {
   return (
-    <section className="relative overflow-hidden py-4 sm:py-6 lg:min-h-[280px] flex items-center">
-      {/* Atmospheric Aceternity Spotlight */}
+    <section className="relative overflow-hidden py-4 sm:py-6 lg:min-h-[300px] flex items-center">
+      {/* Midnight Blue & Selective Emerald Spotlight */}
       <Spotlight
-        className="-top-44 left-0 md:left-48 md:-top-24"
-        fill="#00E5A0"
+        className="-top-44 left-0 md:left-44 md:-top-24"
+        fill="#2563EB"
       />
 
       <div className="relative z-10 grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12">
-        {/* Left Editorial Typography */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <span
               className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
               style={{
-                backgroundColor: 'var(--accent-soft)',
-                borderColor: 'var(--border-strong)',
+                backgroundColor: 'var(--blue-soft)',
+                borderColor: 'var(--border)',
                 color: 'var(--accent)',
               }}
             >
@@ -50,7 +49,7 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
           </div>
 
           <h1
-            className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem] leading-[1.1]"
+            className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.85rem] leading-[1.08]"
             style={{ color: 'var(--text-primary)' }}
           >
             <TextGenerateEffect words="Knowledge has no price." />
@@ -58,7 +57,7 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
               className="mt-1 block bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  'linear-gradient(90deg, var(--accent) 0%, var(--accent-lime) 100%)',
+                  'linear-gradient(90deg, #00E5A0 0%, #38BDF8 55%, #2563EB 100%)',
               }}
             >
               Exchange skills. Unlock possibilities.
@@ -94,7 +93,7 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-contrast)',
-                boxShadow: '0 8px 28px rgba(0, 229, 160, 0.28)',
+                boxShadow: '0 8px 28px rgba(0, 229, 160, 0.25)',
               }}
             >
               <span>Explore Skills</span>
@@ -103,7 +102,6 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
           </div>
         </div>
 
-        {/* Right Animated Knowledge Exchange Orbital Centerpiece */}
         <div className="lg:col-span-5 flex items-center justify-center">
           <OrbitalExchangeGraphic />
         </div>

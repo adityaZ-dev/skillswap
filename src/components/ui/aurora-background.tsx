@@ -17,52 +17,65 @@ export const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
         'pointer-events-none fixed inset-0 -z-20 overflow-hidden transition-colors duration-400',
         className
       )}
-      style={{ backgroundColor: 'var(--bg-canvas)' }}
+      style={{
+        background:
+          'radial-gradient(ellipse at 50% 0%, var(--bg-secondary) 0%, var(--bg-canvas) 68%)',
+      }}
       {...props}
     >
       <div
         className={cn(
           `
-          [--dark-gradient:repeating-linear-gradient(100deg,#080C10_0%,#080C10_7%,transparent_10%,transparent_12%,#080C10_16%)]
-          [--light-gradient:repeating-linear-gradient(100deg,#F4F8F6_0%,#F4F8F6_7%,transparent_10%,transparent_12%,#F4F8F6_16%)]
-          [--aurora:repeating-linear-gradient(100deg,#00E5A0_10%,#0ea5a4_18%,#B8F36B_24%,#059669_32%,#00E5A0_40%)]
+          [--dark-gradient:repeating-linear-gradient(100deg,#030407_0%,#030407_7%,transparent_10%,transparent_12%,#030407_16%)]
+          [--light-gradient:repeating-linear-gradient(100deg,#F4F7FB_0%,#F4F7FB_7%,transparent_10%,transparent_12%,#F4F7FB_16%)]
+          [--aurora:repeating-linear-gradient(100deg,#2563EB_10%,#1D4ED8_18%,#0EA5E9_25%,#00E5A0_32%,#1E3A8A_40%)]
           [background-image:var(--light-gradient),var(--aurora)]
           dark:[background-image:var(--dark-gradient),var(--aurora)]
           [background-size:300%,_200%]
           [background-position:50%_50%,50%_50%]
-          filter blur-[16px]
+          filter blur-[18px]
           after:content-[""] after:absolute after:inset-0
           after:[background-image:var(--light-gradient),var(--aurora)]
           after:dark:[background-image:var(--dark-gradient),var(--aurora)]
           after:[background-size:200%,_100%]
           after:animate-aurora after:[background-attachment:fixed] after:mix-blend-soft-light
-          absolute -inset-[12px] opacity-30 dark:opacity-35 will-change-transform`,
+          absolute -inset-[12px] opacity-28 dark:opacity-42 will-change-transform`,
           showRadialGradient &&
-            `[mask-image:radial-gradient(ellipse_at_85%_10%,black_15%,transparent_75%)]`
+            `[mask-image:radial-gradient(ellipse_at_82%_12%,black_18%,transparent_76%)]`
         )}
       />
-      {/* Secondary ambient emerald/lime atmospheric pools */}
+
+      {/* Midnight blue atmospheric aurora glow */}
       <div
-        className="absolute -top-32 left-1/4 h-[34rem] w-[34rem] rounded-full blur-3xl opacity-25 dark:opacity-20"
+        className="absolute -top-36 left-[18%] h-[38rem] w-[38rem] rounded-full blur-3xl opacity-25 dark:opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(0,229,160,0.45) 0%, transparent 70%)',
+            'radial-gradient(circle, rgba(37,99,235,0.48) 0%, transparent 70%)',
+        }}
+      />
+      {/* Selective emerald atmospheric highlight */}
+      <div
+        className="hidden sm:block absolute top-[12%] right-[8%] h-[28rem] w-[28rem] rounded-full blur-3xl opacity-15 dark:opacity-22"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(0,229,160,0.36) 0%, transparent 70%)',
         }}
       />
       <div
-        className="hidden sm:block absolute bottom-0 right-1/5 h-[28rem] w-[28rem] rounded-full blur-3xl opacity-20 dark:opacity-15"
+        className="hidden sm:block absolute -bottom-24 left-[8%] h-[30rem] w-[30rem] rounded-full blur-3xl opacity-15 dark:opacity-25"
         style={{
           background:
-            'radial-gradient(circle, rgba(184,243,107,0.4) 0%, transparent 70%)',
+            'radial-gradient(circle, rgba(37,99,235,0.34) 0%, transparent 72%)',
         }}
       />
-      {/* Fine graphical micro-grid texture */}
+
+      {/* Subtle deep-space micro-grid */}
       <div
-        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
+        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.055]"
         style={{
           backgroundImage:
             'radial-gradient(currentColor 0.85px, transparent 0.85px)',
-          backgroundSize: '28px 28px',
+          backgroundSize: '30px 30px',
           color: 'var(--text-primary)',
         }}
       />

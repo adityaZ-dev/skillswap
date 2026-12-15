@@ -32,14 +32,16 @@ export const FloatingDock: React.FC<{
         className
       )}
     >
-      {/* Desktop Dock with smooth magnification */}
+      {/* Desktop Deep-Black Glass Floating Dock */}
       <motion.div
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="hidden sm:flex h-16 items-end gap-3 rounded-2xl border px-3.5 pb-2.5 shadow-2xl backdrop-blur-xl transition-colors duration-350"
+        className="hidden sm:flex h-16 items-end gap-3 rounded-2xl border px-3.5 pb-2.5 backdrop-blur-2xl transition-colors duration-350"
         style={{
           backgroundColor: 'var(--bg-dock)',
           borderColor: 'var(--border)',
+          boxShadow:
+            '0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
         }}
       >
         {items.map((item) => (
@@ -47,9 +49,9 @@ export const FloatingDock: React.FC<{
         ))}
       </motion.div>
 
-      {/* Mobile Compact Dock */}
+      {/* Mobile Compact Glass Dock */}
       <div
-        className="flex sm:hidden items-center gap-1.5 rounded-2xl border px-2 py-1.5 shadow-2xl backdrop-blur-xl"
+        className="flex sm:hidden items-center gap-1.5 rounded-2xl border px-2 py-1.5 shadow-2xl backdrop-blur-2xl"
         style={{
           backgroundColor: 'var(--bg-dock)',
           borderColor: 'var(--border)',
@@ -134,9 +136,16 @@ function DockIconContainer({
       style={{
         width,
         height,
-        backgroundColor: item.active ? 'var(--accent-soft)' : 'var(--bg-muted)',
-        borderColor: item.active ? 'var(--accent)' : 'var(--border)',
+        backgroundColor: item.active
+          ? 'rgba(0, 229, 160, 0.14)'
+          : 'rgba(255, 255, 255, 0.04)',
+        borderColor: item.active
+          ? 'rgba(0, 229, 160, 0.55)'
+          : 'var(--border)',
         color: item.active ? 'var(--accent)' : 'var(--text-primary)',
+        boxShadow: item.active
+          ? '0 0 20px rgba(0, 229, 160, 0.25), inset 0 0 12px rgba(37, 99, 235, 0.18)'
+          : undefined,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -149,10 +158,10 @@ function DockIconContainer({
             animate={{ opacity: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, y: 4, x: '-50%' }}
             transition={{ duration: 0.15 }}
-            className="pointer-events-none absolute -top-9 left-1/2 w-fit whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-semibold shadow-lg"
+            className="pointer-events-none absolute -top-9 left-1/2 w-fit whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-semibold shadow-xl"
             style={{
-              backgroundColor: 'var(--bg-surface-solid)',
-              borderColor: 'var(--border-strong)',
+              backgroundColor: 'var(--bg-elevated)',
+              borderColor: 'var(--border)',
               color: 'var(--text-primary)',
             }}
           >
@@ -181,13 +190,15 @@ function DockIconContainer({
         </span>
       )}
 
-      {/* Animated active dot indicator */}
       {item.active && (
         <motion.span
           layoutId="dock-active-indicator"
           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
           className="absolute -bottom-2 h-1.5 w-1.5 rounded-full"
-          style={{ backgroundColor: 'var(--accent)' }}
+          style={{
+            backgroundColor: 'var(--accent)',
+            boxShadow: '0 0 10px #00E5A0',
+          }}
         />
       )}
     </motion.button>

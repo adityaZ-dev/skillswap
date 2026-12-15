@@ -37,7 +37,7 @@ export const BackgroundBeams = React.memo(({ className }: { className?: string }
       )}
     >
       <svg
-        className="pointer-events-none h-full w-full opacity-80 dark:opacity-90"
+        className="pointer-events-none h-full w-full opacity-75 dark:opacity-95"
         width="100%"
         height="100%"
         viewBox="0 0 696 316"
@@ -48,22 +48,23 @@ export const BackgroundBeams = React.memo(({ className }: { className?: string }
         <path
           d="M-380 -189C-380 -189 -312 216 152 343C616 470 684 875 684 875"
           stroke="url(#skillswap-beam-radial)"
-          strokeOpacity="0.16"
-          strokeWidth="0.5"
+          strokeOpacity="0.2"
+          strokeWidth="0.55"
         />
         {BEAM_PATHS.map((path, index) => (
           <path
             key={`beam-base-${index}`}
             d={path}
             stroke={`url(#beam-grad-${index})`}
-            strokeOpacity="0.32"
-            strokeWidth="0.65"
+            strokeOpacity="0.42"
+            strokeWidth="0.7"
           />
         ))}
         <defs>
           {BEAM_PATHS.map((_, index) => {
-            const duration = 12 + (index % 7) * 2.2;
-            const delay = (index % 6) * 0.9;
+            const duration = 11 + (index % 7) * 2;
+            const delay = (index % 6) * 0.85;
+            const isEmeraldLead = index % 4 === 0;
             return (
               <motion.linearGradient
                 key={`beam-grad-${index}`}
@@ -89,10 +90,17 @@ export const BackgroundBeams = React.memo(({ className }: { className?: string }
                   delay,
                 }}
               >
-                <stop stopColor="#00E5A0" stopOpacity="0" />
-                <stop stopColor="#00E5A0" stopOpacity="0.7" />
-                <stop offset="35%" stopColor="#B8F36B" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#14B8A6" stopOpacity="0" />
+                <stop stopColor="#2563EB" stopOpacity="0" />
+                <stop
+                  stopColor={isEmeraldLead ? '#00E5A0' : '#2563EB'}
+                  stopOpacity="0.85"
+                />
+                <stop
+                  offset="38%"
+                  stopColor={isEmeraldLead ? '#38BDF8' : '#00E5A0'}
+                  stopOpacity="0.65"
+                />
+                <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0" />
               </motion.linearGradient>
             );
           })}
@@ -104,9 +112,9 @@ export const BackgroundBeams = React.memo(({ className }: { className?: string }
             gradientUnits="userSpaceOnUse"
             gradientTransform="translate(352 34) rotate(90) scale(555 1560)"
           >
-            <stop offset="0.0666667" stopColor="#00E5A0" />
-            <stop offset="0.28" stopColor="#0EA5A4" />
-            <stop offset="0.55" stopColor="#B8F36B" stopOpacity="0" />
+            <stop offset="0.06" stopColor="#2563EB" />
+            <stop offset="0.32" stopColor="#00E5A0" />
+            <stop offset="0.6" stopColor="#1E3A8A" stopOpacity="0" />
           </radialGradient>
         </defs>
       </svg>

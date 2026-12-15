@@ -118,16 +118,16 @@ export const GlowingEffect = React.memo(
             '--active': glow ? '1' : '0',
             '--glowingeffect-border-width': `${borderWidth}px`,
             '--repeating-conic-gradient-times': '5',
-            '--gradient': `radial-gradient(circle, #00E5A0 10%, #00E5A000 22%),
-              radial-gradient(circle at 40% 40%, #B8F36B 6%, #B8F36B00 18%),
-              radial-gradient(circle at 60% 60%, #14B8A6 10%, #14B8A600 22%),
+            '--gradient': `radial-gradient(circle, #2563EB 12%, #2563EB00 24%),
+              radial-gradient(circle at 40% 40%, #00E5A0 8%, #00E5A000 20%),
+              radial-gradient(circle at 60% 60%, #38BDF8 10%, #38BDF800 22%),
               repeating-conic-gradient(
                 from 236.84deg at 50% 50%,
-                #00E5A0 0%,
-                #B8F36B calc(25% / var(--repeating-conic-gradient-times)),
-                #14B8A6 calc(50% / var(--repeating-conic-gradient-times)),
-                #00E5A0 calc(75% / var(--repeating-conic-gradient-times)),
-                #00E5A0 calc(100% / var(--repeating-conic-gradient-times))
+                #2563EB 0%,
+                #00E5A0 calc(25% / var(--repeating-conic-gradient-times)),
+                #38BDF8 calc(50% / var(--repeating-conic-gradient-times)),
+                #2563EB calc(75% / var(--repeating-conic-gradient-times)),
+                #2563EB calc(100% / var(--repeating-conic-gradient-times))
               )`,
           } as React.CSSProperties
         }

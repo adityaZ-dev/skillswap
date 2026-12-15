@@ -43,7 +43,6 @@ export const WalletView: React.FC = () => {
 
   return (
     <section className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p
@@ -79,14 +78,13 @@ export const WalletView: React.FC = () => {
         </div>
       </div>
 
-      {/* Asymmetric Bento Grid */}
       <BentoGrid>
-        {/* Primary Futuristic Balance Card with Orbital Energy Rings */}
+        {/* Obsidian x Midnight Blue Balance Card */}
         <BentoGridItem
           className="md:col-span-6 overflow-hidden border-0 text-white"
           style={{
             backgroundImage:
-              'linear-gradient(135deg, #071F1B 0%, #0A3830 50%, #0D5749 100%)',
+              'linear-gradient(135deg, #060913 0%, #0C1836 52%, #0E234E 100%)',
           }}
         >
           <GlowingEffect
@@ -97,18 +95,17 @@ export const WalletView: React.FC = () => {
             borderWidth={1.5}
           />
 
-          {/* Orbital Energy Rings SVG */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 opacity-45"
+            className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 opacity-55"
           >
             <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
               <circle
                 cx="120"
                 cy="120"
                 r="92"
-                stroke="#00E5A0"
-                strokeOpacity="0.32"
+                stroke="#2563EB"
+                strokeOpacity="0.45"
                 strokeDasharray="6 6"
                 className="animate-orbit-slow origin-center"
               />
@@ -116,18 +113,18 @@ export const WalletView: React.FC = () => {
                 cx="120"
                 cy="120"
                 r="66"
-                stroke="#B8F36B"
-                strokeOpacity="0.35"
+                stroke="#00E5A0"
+                strokeOpacity="0.45"
                 strokeDasharray="4 8"
                 className="animate-orbit-reverse origin-center"
               />
-              <circle cx="120" cy="120" r="38" stroke="#00E5A0" strokeOpacity="0.2" />
+              <circle cx="120" cy="120" r="38" stroke="#60A5FA" strokeOpacity="0.25" />
             </svg>
           </div>
 
           <div className="relative z-10 flex h-full flex-col justify-between gap-7">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-200/90">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-200/90">
                 Available Balance
               </span>
               <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md">
@@ -140,25 +137,24 @@ export const WalletView: React.FC = () => {
                 <span className="font-mono text-5xl sm:text-6xl font-bold tracking-tight tabular-nums text-white">
                   <AnimatedCounter value={currentBalance} />
                 </span>
-                <span className="text-base font-medium text-emerald-100/80">
+                <span className="text-base font-medium text-blue-100/80">
                   credits
                 </span>
               </div>
-              <p className="mt-2 font-mono text-xs text-emerald-100/75 tabular-nums">
+              <p className="mt-2 font-mono text-xs text-blue-100/75 tabular-nums">
                 {INITIAL_CREDITS} base + (
                 {summary.ledgerNet >= 0 ? `+${summary.ledgerNet}` : summary.ledgerNet}{' '}
                 ledger sum)
               </p>
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/15 pt-3 text-xs text-emerald-100/80">
+            <div className="flex items-center justify-between border-t border-white/15 pt-3 text-xs text-blue-100/80">
               <span className="font-medium">{currentMember.name}</span>
               <span className="font-mono">1 credit = 1 peer unit</span>
             </div>
           </div>
         </BentoGridItem>
 
-        {/* Supporting Metrics Bento Tile (Typography & Surface Contrast, no heavy sub-borders) */}
         <BentoGridItem className="md:col-span-6 flex flex-col justify-between">
           <GlowingEffect
             spread={36}
@@ -235,14 +231,10 @@ export const WalletView: React.FC = () => {
                     Refunds Received
                   </span>
                   <RotateCcw
-                    className="h-4 w-4"
-                    style={{ color: 'var(--accent-lime)' }}
+                    className="h-4 w-4 text-blue-500 dark:text-blue-400"
                   />
                 </div>
-                <p
-                  className="mt-3 font-mono text-3xl font-bold tabular-nums"
-                  style={{ color: 'var(--accent-lime)' }}
-                >
+                <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
                   +{summary.refunded}
                 </p>
               </div>
@@ -267,7 +259,6 @@ export const WalletView: React.FC = () => {
           </div>
         </BentoGridItem>
 
-        {/* Full-width Transaction Ledger Bento Tile */}
         <BentoGridItem className="md:col-span-12 p-0 overflow-hidden">
           <div
             className="flex flex-wrap items-center justify-between gap-2 border-b px-6 py-4"
@@ -349,7 +340,7 @@ export const WalletView: React.FC = () => {
                               entry.type === 'Earning'
                                 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
                                 : entry.type === 'Refund'
-                                ? 'bg-lime-500/15 text-lime-700 dark:text-lime-300'
+                                ? 'bg-blue-500/15 text-blue-600 dark:text-blue-300'
                                 : 'bg-slate-500/15 text-slate-700 dark:text-slate-300'
                             }`}
                           >
