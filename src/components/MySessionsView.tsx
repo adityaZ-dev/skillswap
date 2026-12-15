@@ -104,13 +104,13 @@ export const MySessionsView: React.FC = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p
-            className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
+            className="text-xs font-semibold tracking-wide"
             style={{ color: 'var(--accent)' }}
           >
             Learning Timeline
           </p>
           <h1
-            className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight"
+            className="font-display mt-1 text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: 'var(--text-primary)' }}
           >
             My Sessions
@@ -270,7 +270,7 @@ export const MySessionsView: React.FC = () => {
                     </div>
 
                     <h2
-                      className="text-base sm:text-lg font-bold"
+                      className="font-display text-base sm:text-lg font-semibold"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       {booking.skillTitle}
@@ -296,7 +296,7 @@ export const MySessionsView: React.FC = () => {
                         {formatTimeOnly(booking.endTime)}
                       </span>
                       <span
-                        className="inline-flex items-center gap-1.5 font-mono font-bold tabular-nums"
+                        className="inline-flex items-center gap-1.5 font-mono font-medium tabular-nums"
                         style={{ color: 'var(--text-primary)' }}
                       >
                         <Coins
@@ -446,7 +446,7 @@ export const MySessionsView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleRate(booking.id)}
-                          className="shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                          className="shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
                           style={{
                             backgroundColor: 'var(--accent)',
                             color: 'var(--accent-contrast)',

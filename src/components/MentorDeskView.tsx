@@ -137,13 +137,13 @@ export const MentorDeskView: React.FC = () => {
     <section className="space-y-6">
       <div>
         <p
-          className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
+          className="text-xs font-semibold tracking-wide"
           style={{ color: 'var(--accent)' }}
         >
           Creative Teaching Workspace
         </p>
         <h1
-          className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight"
+          className="font-display mt-1 text-2xl sm:text-3xl font-bold tracking-tight"
           style={{ color: 'var(--text-primary)' }}
         >
           Mentor Desk
@@ -165,7 +165,7 @@ export const MentorDeskView: React.FC = () => {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h2
-                  className="text-base font-bold flex items-center gap-2"
+                  className="font-display text-base font-semibold flex items-center gap-2"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   <span
@@ -402,7 +402,7 @@ export const MentorDeskView: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-150 hover:brightness-110 active:scale-[0.99] cursor-pointer"
+              className="w-full rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 hover:brightness-110 active:scale-[0.99] cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-contrast)',
@@ -428,7 +428,7 @@ export const MentorDeskView: React.FC = () => {
             >
               <div>
                 <h2
-                  className="text-base font-bold"
+                  className="font-display text-base font-semibold"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   Incoming Teaching Bookings ({teachingBookings.length})
@@ -498,7 +498,7 @@ export const MentorDeskView: React.FC = () => {
                             )}
                           </div>
                           <p
-                            className="text-sm font-bold"
+                            className="font-display text-sm font-semibold"
                             style={{ color: 'var(--text-primary)' }}
                           >
                             {booking.skillTitle}
@@ -594,7 +594,7 @@ export const MentorDeskView: React.FC = () => {
         {/* 3. Published Offers Bento Tile */}
         <BentoGridItem className="md:col-span-12">
           <h2
-            className="text-base font-bold mb-4"
+            className="font-display text-base font-semibold mb-4"
             style={{ color: 'var(--text-primary)' }}
           >
             Your Published Offers ({myOffers.length})
@@ -615,7 +615,7 @@ export const MentorDeskView: React.FC = () => {
                   >
                     <div>
                       <p
-                        className="font-bold text-sm"
+                        className="font-display font-semibold text-sm"
                         style={{ color: 'var(--text-primary)' }}
                       >
                         {offer.title}

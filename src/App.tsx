@@ -78,7 +78,7 @@ function AppShell() {
 
       <TopBar onBrandClick={() => setActiveTab('marketplace')} />
 
-      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 pt-7 sm:pt-9 pb-32 sm:px-6 lg:px-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -100,23 +100,28 @@ function AppShell() {
       <FloatingDock items={dockItems} />
 
       <footer
-        className="relative z-10 border-t py-5 pb-24 sm:pb-24"
+        className="relative z-10 border-t py-5 pb-28 sm:pb-28"
         style={{
           borderColor: 'var(--border)',
           backgroundColor: 'transparent',
         }}
       >
         <div
-          className="mx-auto flex max-w-7xl flex-col gap-1 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+          className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
           style={{ color: 'var(--text-secondary)' }}
         >
-          <p>
-            <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+          <p className="font-normal">
+            <span
+              className="font-display font-semibold"
+              style={{ color: 'var(--text-primary)' }}
+            >
               SkillSwap
             </span>{' '}
             — Teach one hour. Learn one hour. Keep every credit honest.
           </p>
-          <p className="font-mono">Roll No. 2601030059</p>
+          <p className="font-mono text-[13px] font-medium text-[#334155] dark:text-[#E2E8F0]">
+            Roll No. 2601030059
+          </p>
         </div>
       </footer>
 

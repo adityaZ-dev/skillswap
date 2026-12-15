@@ -8,11 +8,11 @@
   --bg-surface: rgba(13, 17, 27, 0.88);
   --bg-surface-solid: #0d111b;
   --bg-elevated: #141925;
-  --bg-muted: rgba(255, 255, 255, 0.045);
-  --bg-dock: rgba(6, 8, 14, 0.84);
+  --bg-muted: rgba(255, 255, 255, 0.05);
+  --bg-dock: rgba(6, 8, 14, 0.86);
   --text-primary: #f8fafc;
-  --text-secondary: #a1a1b5;
-  --text-muted: #6e768e;
+  --text-secondary: #b6bacb;
+  --text-muted: #8a92a8;
   --accent: #00e5a0;
   --accent-secondary: #2563eb;
   --accent-lime: #60a5fa;
@@ -32,11 +32,11 @@
   --bg-surface: rgba(255, 255, 255, 0.9);
   --bg-surface-solid: #ffffff;
   --bg-elevated: #eef3f9;
-  --bg-muted: rgba(15, 23, 42, 0.045);
+  --bg-muted: rgba(15, 23, 42, 0.05);
   --bg-dock: rgba(255, 255, 255, 0.86);
   --text-primary: #0b1220;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-secondary: #3d4c61;
+  --text-muted: #5a697f;
   --accent: #007d5c;
   --accent-secondary: #2563eb;
   --accent-lime: #2563eb;
@@ -61,18 +61,42 @@
 
   body {
     font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
     background-color: transparent;
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4 {
-    font-family: 'Space Grotesk', 'Manrope', sans-serif;
-    letter-spacing: -0.025em;
+  input,
+  select,
+  textarea,
+  button {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
-  .tabular-nums, code, pre, .font-mono {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', 'Manrope', sans-serif;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums,
+  code,
+  pre,
+  .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
   }

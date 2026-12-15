@@ -356,7 +356,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                         className="flex items-start justify-between gap-3"
                       >
                         <h2
-                          className="text-lg font-bold leading-snug"
+                          className="font-display text-lg font-semibold leading-snug"
                           style={{ color: 'var(--text-primary)' }}
                         >
                           {offer.title}
@@ -451,7 +451,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                         </span>
 
                         <span
-                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono font-bold tabular-nums"
+                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono font-medium tabular-nums"
                           style={{
                             backgroundColor: 'var(--accent-soft)',
                             color: 'var(--accent)',
@@ -503,7 +503,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setBookingOffer(offer)}
-                          className="group/btn flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                          className="group/btn flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer"
                           style={{
                             backgroundColor: 'var(--accent)',
                             color: 'var(--accent-contrast)',

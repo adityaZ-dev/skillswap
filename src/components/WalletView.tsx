@@ -46,13 +46,13 @@ export const WalletView: React.FC = () => {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p
-            className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
+            className="text-xs font-semibold tracking-wide"
             style={{ color: 'var(--accent)' }}
           >
             Time-Credit Vault
           </p>
           <h1
-            className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight"
+            className="font-display mt-1 text-2xl sm:text-3xl font-bold tracking-tight"
             style={{ color: 'var(--text-primary)' }}
           >
             Credit Wallet
@@ -124,7 +124,7 @@ export const WalletView: React.FC = () => {
 
           <div className="relative z-10 flex h-full flex-col justify-between gap-7">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-200/90">
+              <span className="text-xs font-semibold tracking-wide text-blue-200/90">
                 Available Balance
               </span>
               <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md">
@@ -134,7 +134,7 @@ export const WalletView: React.FC = () => {
 
             <div>
               <div className="flex items-baseline gap-3">
-                <span className="font-mono text-5xl sm:text-6xl font-bold tracking-tight tabular-nums text-white">
+                <span className="font-mono text-5xl sm:text-6xl font-semibold tracking-tight tabular-nums text-white">
                   <AnimatedCounter value={currentBalance} />
                 </span>
                 <span className="text-base font-medium text-blue-100/80">
@@ -164,7 +164,7 @@ export const WalletView: React.FC = () => {
           />
           <div className="relative z-10">
             <p
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
+              className="text-xs font-semibold tracking-wide"
               style={{ color: 'var(--text-muted)' }}
             >
               Account Activity Summary
@@ -177,7 +177,7 @@ export const WalletView: React.FC = () => {
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className="text-xs font-semibold"
+                    className="text-xs font-medium"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     Teaching Earned
@@ -188,7 +188,7 @@ export const WalletView: React.FC = () => {
                   />
                 </div>
                 <p
-                  className="mt-3 font-mono text-3xl font-bold tabular-nums"
+                  className="mt-3 font-mono text-3xl font-semibold tabular-nums"
                   style={{ color: 'var(--accent)' }}
                 >
                   +{summary.earned}
@@ -201,7 +201,7 @@ export const WalletView: React.FC = () => {
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className="text-xs font-semibold"
+                    className="text-xs font-medium"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     Credits Spent
@@ -212,7 +212,7 @@ export const WalletView: React.FC = () => {
                   />
                 </div>
                 <p
-                  className="mt-3 font-mono text-3xl font-bold tabular-nums"
+                  className="mt-3 font-mono text-3xl font-semibold tabular-nums"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   -{summary.spent}
@@ -225,7 +225,7 @@ export const WalletView: React.FC = () => {
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className="text-xs font-semibold"
+                    className="text-xs font-medium"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     Refunds Received
@@ -234,7 +234,7 @@ export const WalletView: React.FC = () => {
                     className="h-4 w-4 text-blue-500 dark:text-blue-400"
                   />
                 </div>
-                <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                <p className="mt-3 font-mono text-3xl font-semibold tabular-nums text-blue-600 dark:text-blue-400">
                   +{summary.refunded}
                 </p>
               </div>
@@ -265,13 +265,13 @@ export const WalletView: React.FC = () => {
             style={{ borderColor: 'var(--border)' }}
           >
             <h2
-              className="text-base font-bold"
+              className="font-display text-base font-semibold"
               style={{ color: 'var(--text-primary)' }}
             >
               Transaction Ledger ({memberLedger.length})
             </h2>
             <span
-              className="font-mono text-xs"
+              className="text-xs"
               style={{ color: 'var(--text-muted)' }}
             >
               Real-time chronological audit trail
@@ -373,7 +373,7 @@ export const WalletView: React.FC = () => {
                           </div>
                         </td>
                         <td
-                          className={`whitespace-nowrap px-6 py-3.5 text-right font-mono font-bold tabular-nums ${
+                          className={`whitespace-nowrap px-6 py-3.5 text-right font-mono font-semibold tabular-nums ${
                             isPositive
                               ? 'text-emerald-600 dark:text-[#00E5A0]'
                               : isZero

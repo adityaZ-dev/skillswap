@@ -23,11 +23,11 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
         fill="#2563EB"
       />
 
-      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12">
+      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <span
-              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
+              className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold"
               style={{
                 backgroundColor: 'var(--blue-soft)',
                 borderColor: 'var(--border)',
@@ -40,16 +40,15 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
               />
               Peer Time-Credit Network
             </span>
-            <span
-              className="font-mono text-xs"
-              style={{ color: 'var(--text-muted)' }}
-            >
+
+            {/* Clearly readable Roll No. pill */}
+            <span className="inline-flex items-center rounded-full border border-slate-900/12 bg-[#EAF0F8] px-3 py-1 font-mono text-[13px] font-medium text-[#334155] dark:border-white/12 dark:bg-[#141925] dark:text-[#E2E8F0]">
               Roll No. 2601030059
             </span>
           </div>
 
           <h1
-            className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.85rem] leading-[1.08]"
+            className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.95rem] leading-[1.08]"
             style={{ color: 'var(--text-primary)' }}
           >
             <TextGenerateEffect words="Knowledge has no price." />
@@ -65,7 +64,7 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
           </h1>
 
           <p
-            className="max-w-xl text-sm sm:text-base leading-relaxed"
+            className="max-w-xl text-sm sm:text-base font-normal leading-relaxed"
             style={{ color: 'var(--text-secondary)' }}
           >
             Teach one hour. Learn one hour. Keep every credit honest across{' '}
@@ -89,7 +88,7 @@ export const MarketplaceHero: React.FC<MarketplaceHeroProps> = ({
             <button
               type="button"
               onClick={onExploreClick}
-              className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold shadow-lg transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-contrast)',

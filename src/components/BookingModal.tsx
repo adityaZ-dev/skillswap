@@ -113,7 +113,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </span>
           <h2
             id="booking-modal-title"
-            className="mt-2 text-lg font-bold"
+            className="font-display mt-2 text-lg font-semibold"
             style={{ color: 'var(--text-primary)' }}
           >
             {offer.title}
@@ -415,7 +415,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <button
                 type="submit"
                 disabled={availableSlots.length === 0}
-                className="rounded-xl px-4 py-2 text-sm font-bold transition-all duration-150 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+                className="rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-150 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
                 style={{
                   backgroundColor: 'var(--accent)',
                   color: 'var(--accent-contrast)',
